@@ -36,9 +36,7 @@ RUN --mount=target=. \
 # ====================================
 # Production stage
 # ====================================
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS prod
-
-RUN apk add --no-cache ca-certificates curl
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS prod
 
 # Copy binary from build stage
 COPY --from=build /out/freshrss-cleaner /usr/local/bin/freshrss-cleaner
